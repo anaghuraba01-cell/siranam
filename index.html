@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sir Anam | Matematik Matrikulasi</title>
+<meta name="claude:search" content="A personal landing page for a matriculation mathematics lecturer, with a cartoon avatar and two tabs, Semester 1 and Semester 2. It shows a square-icon games grid, notes and workbooks, and collapsible chapter menus for simulations and videos, with a search bar. Light, friendly look in blue and warm yellow. Also called a teacher portfolio or link hub.">
+<style>
+:root{--bg:#f7f9fc;--card:#fff;--ink:#1c2a3a;--mute:#5d6b7c;--line:#e3e9f1;--blue:#2f6fed;--blue-d:#1d4fb8;--sun:#ffc83d;--soft:#eaf1ff;--r:16px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<style>
+.hero{background:linear-gradient(160deg,#eaf1ff 0%,#fff6dc 100%);border-bottom:1px solid var(--line);padding:36px 0 30px}
+.hero .wrap{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.avatar{width:128px;height:128px;flex:none;border-radius:50%;background:#fff;border:4px solid #fff;box-shadow:0 6px 20px rgba(47,111,237,.18)}
+.hero h1{margin:0;font-size:clamp(28px,6vw,40px);line-height:1.1}
+.hero .tag{margin:6px 0 0;color:var(--blue-d);font-weight:600}
+.hero p{margin:10px 0 0;color:var(--mute);max-width:520px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-block;padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;border:2px solid var(--blue);transition:transform .15s;cursor:pointer}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:var(--blue);color:#fff}
+.btn.s{background:#fff;color:var(--blue-d)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <svg class="avatar" viewBox="0 0 120 120" role="img" aria-label="Kartun Sir Anam dengan topi dan cermin mata, ibu jari ke atas">
+      <circle cx="60" cy="60" r="60" fill="#dff0ff"/>
+      <path d="M26 120c2-22 18-30 34-30s32 8 34 30z" fill="#2f6fed"/>
+      <ellipse cx="60" cy="62" rx="26" ry="29" fill="#f6c9a0"/>
+      <path d="M32 50c0-20 12-30 28-30s28 10 28 30z" fill="#1d4fb8"/>
+      <rect x="28" y="46" width="64" height="7" rx="3.5" fill="#173f94"/>
+      <path d="M60 48h40c4 0 6 2 6 4s-3 3-8 3H60z" fill="#173f94"/>
+      <g fill="none" stroke="#1c2a3a" stroke-width="2.5"><circle cx="48" cy="64" r="8"/><circle cx="72" cy="64" r="8"/><path d="M56 64h8"/></g>
+      <circle cx="48" cy="64" r="2.5" fill="#1c2a3a"/><circle cx="72" cy="64" r="2.5" fill="#1c2a3a"/>
+      <path d="M50 78q10 8 20 0" fill="none" stroke="#1c2a3a" stroke-width="2.5" stroke-linecap="round"/>
+      <g transform="translate(86 86)"><rect x="0" y="8" width="12" height="16" rx="3" fill="#f6c9a0"/><path d="M2 9l3-10c3 0 5 3 4 6l-1 4z" fill="#f6c9a0"/></g>
+    </svg>
+    <div>
+      <h1>Sir Anam</h1>
+      <p class="tag">Pensyarah Matematik Matrikulasi</p>
+      <p>Selamat datang! Di sini ada nota, lembaran kerja, simulasi 3D, kuiz dan permainan untuk membantu anda faham Matematik dengan cara yang menyeronokkan.</p>
+    </div>
+  </div>
+</header>
+
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:rgba(247,249,252,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px 0}
+.seg{display:flex;gap:6px;background:#e9eef6;padding:5px;border-radius:999px;max-width:420px;margin:0 auto}
+.seg button{flex:1;border:0;background:transparent;padding:10px 12px;border-radius:999px;font-weight:700;color:var(--mute);cursor:pointer;transition:background .15s,color .15s}
+.seg button[aria-selected="true"]{background:var(--blue);color:#fff;box-shadow:0 3px 10px rgba(47,111,237,.3)}
+</style>
+<nav class="tabs" id="koleksi" aria-label="Semester">
+  <div class="wrap">
+    <div class="seg" role="tablist">
+      <button type="button" role="tab" id="tab-sem2" data-sem="sem2">Semester 2</button>
+      <button type="button" role="tab" id="tab-sem1" data-sem="sem1">Semester 1</button>
+    </div>
+  </div>
+</nav>
+
+<style>
+main{padding:18px 0 10px}
+.search{width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line);font:inherit;background:#fff;min-width:0}
+.search:focus{outline:2px solid var(--blue);border-color:transparent}
+.sec{margin:26px 0 10px;display:flex;align-items:baseline;gap:8px}
+.sec h3{margin:0;font-size:18px}
+.sec small{color:var(--mute)}
+.banner{margin-top:16px;background:#fff6dc;border:1px solid #f3e3a8;color:#6b5510;border-radius:12px;padding:10px 14px;font-size:14px}
+
+/* square game tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center}
+.tile .sq{width:100%;aspect-ratio:1/1;border-radius:22px;display:grid;place-items:center;font-size:clamp(34px,9vw,46px);box-shadow:0 5px 14px rgba(30,60,120,.14);transition:transform .15s,box-shadow .15s}
+.tile:hover .sq{transform:translateY(-3px) scale(1.03);box-shadow:0 10px 22px rgba(30,60,120,.2)}
+.tile span{font-size:12.5px;font-weight:600;line-height:1.25;max-width:100%;overflow-wrap:anywhere}
+.tile:nth-child(6n+1) .sq{background:linear-gradient(145deg,#dbe8ff,#b9d0ff)}
+.tile:nth-child(6n+2) .sq{background:linear-gradient(145deg,#ffeab8,#ffd47a)}
+.tile:nth-child(6n+3) .sq{background:linear-gradient(145deg,#d7f5e3,#a9e6c3)}
+.tile:nth-child(6n+4) .sq{background:linear-gradient(145deg,#ffdce0,#ffb9c2)}
+.tile:nth-child(6n+5) .sq{background:linear-gradient(145deg,#e7dcff,#cdb9ff)}
+.tile:nth-child(6n) .sq{background:linear-gradient(145deg,#d2f3f6,#9fe0e8)}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.card{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;transition:box-shadow .15s,transform .15s,border-color .15s}
+.card:hover{box-shadow:0 8px 22px rgba(30,60,120,.12);transform:translateY(-2px);border-color:#c9d8f5}
+.card .top{display:flex;align-items:center;gap:10px}
+.card .ic{width:42px;height:42px;display:grid;place-items:center;font-size:23px;background:var(--soft);border-radius:12px;flex:none}
+.card h4{margin:0;font-size:15px;line-height:1.25}
+.card p{margin:0;font-size:13px;color:var(--mute)}
+
+/* collapsible chapters */
+details.ch{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px;overflow:hidden}
+details.ch>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 16px;font-weight:700;font-size:16px}
+details.ch>summary::-webkit-details-marker{display:none}
+details.ch>summary .n{margin-left:auto;font-weight:500;font-size:13px;color:var(--mute)}
+details.ch>summary::after{content:"";width:9px;height:9px;border-right:2.5px solid var(--blue);border-bottom:2.5px solid var(--blue);transform:rotate(45deg);margin:-4px 2px 0 6px;transition:transform .2s;flex:none}
+details.ch[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+details.ch[open]>summary{border-bottom:1px solid var(--line);background:#f4f8ff}
+details.ch .body{padding:14px}
+.soon{color:var(--mute);font-size:14px;margin:0}
+.empty{display:none;text-align:center;color:var(--mute);padding:30px 0}
+</style>
+<main>
+  <div class="wrap">
+    <input class="search" id="q" type="search" placeholder="Cari: kamiran, vektor, kuiz…" aria-label="Cari">
+    <div class="banner" id="banner" hidden>🚧 Under construction. Semester 1 sedang disusun, sila kembali tidak lama lagi.</div>
+    <div id="view"></div>
+    <div class="empty" id="empty">Tiada hasil. Cuba kata kunci lain.</div>
+  </div>
+</main>
+
+<style>
+.misc{padding:6px 0 0}
+.misc h3{margin:26px 0 10px;font-size:18px}
+footer{margin-top:34px;border-top:1px solid var(--line);background:#fff;padding:22px 0;text-align:center;color:var(--mute);font-size:14px}
+footer b{color:var(--ink)}
+</style>
+<section class="misc">
+  <div class="wrap">
+    <h3>⭐ Lain-lain</h3>
+    <div class="grid" id="misc"></div>
+  </div>
+</section>
+<footer>
+  <div class="wrap"><b>Sir Anam</b> · Matematik Matrikulasi<br>Teruskan belajar, setiap soalan membawa anda lebih dekat. 💪</div>
+</footer>
+
+<script>
+var B="https://claude.ai/artifact/";
+function I(i,t,d,u,f){return {i:i,t:t,d:d,u:u,f:f}}
+
+var DATA={
+ sem2:{
+  games:[
+   I("🕹️","Math Arcade","Pusat semua permainan.","SvCddadSF9XdW9ZXRiVHC8"),
+   I("🧮","Falling Answers","Tangkap jawapan kamiran yang jatuh.","NnzEtzdCeR26R17jdNCDFG"),
+   I("🚀","IF Blaster","Tembak jawapan yang betul.","CUm5oxVqVudSZmTYwdxJWN"),
+   I("🏝️","Math Treasure Island","Cerita 3D: persamaan pembezaan.","9psP6VwGXrVrBPkxzf147P"),
+   I("🔎","Integration Answer Search","Carian perkataan untuk kamiran tentu.","U7U9YgyjXyqDv56xpyvkfT"),
+   I("🏆","Subs Mastery","Kuasai kamiran dengan penggantian.","QV8wvas2NMmRtrtjVtLhNh"),
+   I("🧠","ODE Mastery","Latihan persamaan pembezaan.","88KvXrfUJjFFusMDpxyu4Q"),
+   I("🤖","Vector Tutor","Tutor Socratic untuk vektor.","1dRG33j9TV24QTnS6EaGvT")
+  ],
+  notes:[
+   I("📒","SM025 Digital Notes","Nota digital SM025.","1hCX2RAzBsbMi35haXfHDx")
+  ],
+  noteChapters:[
+   {name:"Numerical Solutions",ic:"🔢",items:[
+    I("🖼️","A3 Infographic: Numerical Methods & Integration","Rumusan visual satu halaman.","BWAz1MpzMPvEcgDcVfGir8")
+   ]},
+   {name:"Integration",ic:"∫",items:[
+    I("📝","Integration Workbook","Buku kerja kamiran.","AfKYnEKhGSpkhmAuqBGKjw"),
+    I("📏","Area Workbook","Buku kerja luas.","3qjaQdN7XWaMS1LHr4UNuK")
+   ]},
+   {name:"Differential Equations",ic:"📉",items:[
+    I("📗","Differential Equations Workbook","Buku kerja persamaan pembezaan.","JiGVDNKg87Y8FcTy6QPuyB")
+   ]},
+   {name:"Vectors",ic:"➡️",items:[]}
+  ],
+  chapters:[
+   {name:"Numerical Methods",ic:"🔢",items:[
+    I("📈","Trapezoidal Rule 3D","Peraturan trapezium dalam 3D.","QJ68r89824EjDPUrMWyaaw"),
+    I("🧪","Trapezoidal Rule: Your Function","Cuba dengan fungsi anda sendiri.","Dg4PUKrMVg7aJTEdGhLQwE")
+   ]},
+   {name:"Integration",ic:"∫",items:[
+    I("📐","Area & Volume Explorer","Had boleh diseret, cakera dan basuh 3D.","RUtGJ4YbcMm83iRkmtNvbo"),
+    I("🌀","Rotating About the Y-Axis","Putaran 3D mengelilingi paksi-y.","5nUjKcqbNDP1wcBg95qLnW"),
+    I("🔄","Solid About the X-Axis","Pepejal kisaran paksi-x.","3zdShgdezSZvLWU1aAdoMX"),
+    I("📊","Volume about the y-axis","Isi padu kisaran paksi-y.","TvD1ykkGi3P7NyJn623acb"),
+    I("🎬","Volume under the curve","Video pengenalan isi padu di bawah lengkung.","XQk3PXtdRfFNCwKegb6qm4")
+   ]},
+   {name:"Differential Equations",ic:"📉",items:[]},
+   {name:"Vectors",ic:"➡️",items:[]}
+  ],
+  quizChapters:[
+   {name:"Numerical Solutions",ic:"🔢",items:[
+    I("🧮","Numerical Solutions Quiz","Kuiz penyelesaian berangka.","HRAtdK9drsvvXMB3cvVt1L")
+   ]},
+   {name:"Integration",ic:"∫",items:[
+    I("📄","Worksheet: Integration by Substitution","Lembaran latihan kamiran dengan penggantian (PDF).","https://drive.google.com/file/d/1u03GQrXc_1ZTpW6WjsDygHhKztIWwo71/view?usp=sharing"),
+    I("📄","Worksheet: Area under the curve","Lembaran latihan luas di bawah lengkung (PDF).","https://drive.google.com/file/d/12VpkI23QaiiOefhB2SxyMtvGFquaNDfO/view?usp=sharing")
+   ]},
+   {name:"Differential Equations",ic:"📉",items:[]},
+   {name:"Vectors",ic:"➡️",items:[]}
+  ]
+ },
+ sem1:{games:[],notes:[],noteChapters:[],chapters:[],quizChapters:[]}
+};
+var MISC=[
+ I("🔢","Misi Nombor Tahun 5","Latihan nombor untuk Tahun 5.","HfogCeS1WGs9Q375ma2tDb"),
+ I("🔢","Misi Nombor T1","Latihan nombor untuk Tingkatan 1.","PjHGuBtdrcP66QqVrvzyS9")
+];
+
+function mk(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html)e.innerHTML=html;return e}
+function link(x,cls){var a=mk("a",cls);a.href=(x.u.indexOf("https://")===0)?x.u:B+x.u;a.target="_blank";a.rel="noopener";return a}
+function tile(x){
+  var a=link(x,"tile");a.title=x.d;
+  a.appendChild(mk("div","sq")).textContent=x.i;
+  a.appendChild(mk("span")).textContent=x.t;
+  return a;
+}
+function card(x){
+  var a=link(x,"card");
+  var top=a.appendChild(mk("div","top"));
+  top.appendChild(mk("div","ic")).textContent=x.i;
+  top.appendChild(mk("h4")).textContent=x.t;
+  a.appendChild(mk("p")).textContent=x.d;
+  return a;
+}
+function fc(x){
+  var a=link(x,"fc");
+  a.appendChild(mk("div","ic")).textContent=x.i;
+  var d=a.appendChild(mk("div"));
+  d.appendChild(mk("b")).textContent=x.t;
+  d.appendChild(mk("span")).textContent=x.d;
+  return a;
+}
+function head(title,count){
+  var h=mk("div","sec");
+  h.appendChild(mk("h3")).textContent=title;
+  h.appendChild(mk("small")).textContent=count+" item";
+  return h;
+}
+
+var sem="sem2",q="";
+function match(x){return !q||(x.t+" "+x.d).toLowerCase().indexOf(q)>-1}
+
+function render(){
+  var d=DATA[sem],view=document.getElementById("view"),n=0;
+  view.innerHTML="";
+  document.getElementById("banner").hidden=(sem!=="sem1");
+
+  function chapterBlock(list,title){
+    var chs=[];
+    list.forEach(function(c){
+      var rows=c.items.filter(match);
+      if(q&&!rows.length)return;
+      chs.push({c:c,rows:rows});
+    });
+    if(!chs.length)return;
+    if(title)view.appendChild(head(title,chs.reduce(function(s,k){return s+k.rows.length},0)));
+    chs.forEach(function(k){
+      n+=k.rows.length;
+      var det=mk("details","ch");
+      if(q)det.open=true;
+      var sm=det.appendChild(mk("summary"));
+      sm.appendChild(mk("span")).textContent=k.c.ic+" "+k.c.name;
+      sm.appendChild(mk("span","n")).textContent=k.rows.length?k.rows.length+" item":"Akan datang";
+      var body=det.appendChild(mk("div","body"));
+      if(k.rows.length){var gr2=mk("div","grid");k.rows.forEach(function(x){gr2.appendChild(card(x))});body.appendChild(gr2);}
+      else body.appendChild(mk("p","soon")).textContent="Bahan untuk bab ini akan ditambah tidak lama lagi.";
+      view.appendChild(det);
+    });
+  }
+
+  var nt=d.notes.filter(match);
+  var ncMatch=d.noteChapters.some(function(c){return c.items.some(match)});
+  if(nt.length||(!q&&d.noteChapters.length)||ncMatch){
+    view.appendChild(head("📘 Nota & Lembaran",nt.length));
+    if(nt.length){n+=nt.length;var gr=mk("div","grid");gr.style.marginBottom="12px";nt.forEach(function(x){gr.appendChild(card(x))});view.appendChild(gr);}
+    chapterBlock(d.noteChapters,null);
+  }
+
+  var g=d.games.filter(match);
+  if(g.length){n+=g.length;
+    view.appendChild(head("🎮 Permainan",g.length));
+    var t=mk("div","tiles");g.forEach(function(x){t.appendChild(tile(x))});view.appendChild(t);}
+
+  chapterBlock(d.chapters,"🧊 Simulasi & Video");
+
+  chapterBlock(d.quizChapters,"✏️ Kuiz & Latihan");
+
+  document.getElementById("empty").style.display=(n||sem==="sem1")?"none":"block";
+  ["sem1","sem2"].forEach(function(s){document.getElementById("tab-"+s).setAttribute("aria-selected",s===sem)});
+}
+
+function setSem(s,fromHash){
+  sem=s;
+  try{if(!fromHash)history.replaceState(null,"","#"+s)}catch(e){}
+  render();
+}
+document.getElementById("tab-sem1").onclick=function(){setSem("sem1")};
+document.getElementById("tab-sem2").onclick=function(){setSem("sem2")};
+document.getElementById("q").addEventListener("input",function(e){q=e.target.value.trim().toLowerCase();render()});
+window.addEventListener("hashchange",function(){var h=location.hash.slice(1);if(h==="sem1"||h==="sem2")setSem(h,true)});
+
+var mg=document.getElementById("misc");MISC.forEach(function(x){mg.appendChild(card(x))});
+var h0=location.hash.slice(1);
+sem=(h0==="sem1"||h0==="sem2")?h0:"sem2";
+render();
+</script>
+</body>
+</html>
