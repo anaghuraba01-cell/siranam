@@ -71,6 +71,10 @@ main{padding:18px 0 10px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
 .card{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;transition:box-shadow .15s,transform .15s,border-color .15s}
 .card:hover{box-shadow:0 8px 22px rgba(30,60,120,.12);transform:translateY(-2px);border-color:#c9d8f5}
+.card.hot{position:relative;background:linear-gradient(145deg,#fff9e3,#ffeeb0);border:2px solid var(--sun);box-shadow:0 8px 22px rgba(255,180,0,.35);animation:glow 2.2s ease-in-out infinite}
+.card.hot .new{position:absolute;top:-11px;right:12px;font-style:normal;font-size:11px;font-weight:800;color:#6b4a00;background:var(--sun);padding:3px 10px;border-radius:99px;box-shadow:0 3px 8px rgba(0,0,0,.18)}
+.card.hot .ic{background:#fff}
+@keyframes glow{50%{box-shadow:0 8px 28px rgba(255,180,0,.65)}}
 .card .top{display:flex;align-items:center;gap:10px}
 .card .ic{width:42px;height:42px;display:grid;place-items:center;font-size:23px;background:var(--soft);border-radius:12px;flex:none}
 .card h4{margin:0;font-size:15px;line-height:1.25}
@@ -130,7 +134,10 @@ var DATA={
    I("🤖","Vector Tutor","Tutor Socratic untuk vektor.","1dRG33j9TV24QTnS6EaGvT")
   ],
   notes:[
-   I("📒","SM025 Digital Notes","Nota digital SM025.","1hCX2RAzBsbMi35haXfHDx")
+   I("📒","SM025 Digital Notes","Nota digital SM025.","1hCX2RAzBsbMi35haXfHDx"),
+   I("✅","⭐ Self Check Practice ⭐","Baharu! 40 soalan kamiran, luas dan isi padu dengan penyelesaian bermarkah K1, B1, J1 untuk semak sendiri.","EASSmAdrcSJorPgDoAcZoE",1),
+   I("📈","⭐ DE Self Check Practice ⭐","Baharu! 30 soalan persamaan pembezaan: pembolehubah boleh pisah, faktor pengamir dan aplikasi, dengan penyelesaian bermarkah.","JaeJfNNvJmWYCip6tYhQXf",1),
+   I("🧭","⭐ Vectors Self Check Practice ⭐","Baharu! 30 soalan vektor: asas (hasil darab skalar dan vektor), persamaan garis lurus dan persamaan satah, dengan penyelesaian bermarkah.","S5AtbNoB3e7JoiWF83bUhw",1)
   ],
   noteChapters:[
    {name:"Numerical Solutions",ic:"🔢",items:[
@@ -144,7 +151,9 @@ var DATA={
    {name:"Differential Equations",ic:"📉",items:[
     I("📗","Differential Equations Workbook","Buku kerja persamaan pembezaan.","JiGVDNKg87Y8FcTy6QPuyB")
    ]},
-   {name:"Vectors",ic:"➡️",items:[]}
+   {name:"Vectors",ic:"➡️",items:[
+    I("🎬","Lesson 1","Video pelajaran: vektor AB, magnitud dan vektor unit.","RuTf23BjGRszPFdxWo8V9A")
+   ]}
   ],
   chapters:[
    {name:"Numerical Methods",ic:"🔢",items:[
@@ -159,13 +168,16 @@ var DATA={
     I("🎬","Volume under the curve","Video pengenalan isi padu di bawah lengkung.","XQk3PXtdRfFNCwKegb6qm4")
    ]},
    {name:"Differential Equations",ic:"📉",items:[]},
-   {name:"Vectors",ic:"➡️",items:[]}
+   {name:"Vectors",ic:"➡️",items:[
+    I("🚁","Vectors: Drone Flight","Video pengenalan vektor: dron terbang dari A ke B.","P7jGRPBdMZJYY5QRinLmHM")
+   ]}
   ],
   quizChapters:[
    {name:"Numerical Solutions",ic:"🔢",items:[
     I("🧮","Numerical Solutions Quiz","Kuiz penyelesaian berangka.","HRAtdK9drsvvXMB3cvVt1L")
    ]},
    {name:"Integration",ic:"∫",items:[
+    I("🎯","By Substitution Practice","Latihan kamiran dengan penggantian: mudah, sederhana, sukar dan campuran.","E571BQpJFxvjjHRVb1t8Mx"),
     I("📄","Worksheet: Integration by Substitution","Lembaran latihan kamiran dengan penggantian (PDF).","https://drive.google.com/file/d/1u03GQrXc_1ZTpW6WjsDygHhKztIWwo71/view?usp=sharing"),
     I("📄","Worksheet: Area under the curve","Lembaran latihan luas di bawah lengkung (PDF).","https://drive.google.com/file/d/12VpkI23QaiiOefhB2SxyMtvGFquaNDfO/view?usp=sharing")
    ]},
@@ -189,7 +201,8 @@ function tile(x){
   return a;
 }
 function card(x){
-  var a=link(x,"card");
+  var a=link(x,"card"+(x.f?" hot":""));
+  if(x.f)a.appendChild(mk("em","new")).textContent="⭐ BAHARU";
   var top=a.appendChild(mk("div","top"));
   top.appendChild(mk("div","ic")).textContent=x.i;
   top.appendChild(mk("h4")).textContent=x.t;
