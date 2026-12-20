@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sir Anam | Matematik Matrikulasi</title>
-<meta name="claude:search" content="A personal landing page for a matriculation mathematics lecturer, with a cartoon avatar and two tabs, Semester 1 and Semester 2. It shows a square-icon games grid, notes and workbooks, and collapsible chapter menus for simulations and videos, with a search bar. Light, friendly look in blue and warm yellow. Also called a teacher portfolio or link hub.">
+<meta name="claude:search" content="A personal landing page for a matriculation mathematics lecturer, with a banner header and two tabs, Semester 1 and Semester 2. It shows a square-icon games grid, notes and workbooks, and collapsible chapter menus for simulations and videos, with a search bar. Light, friendly look in blue and warm yellow. Also called a teacher portfolio or link hub.">
 <style>
 :root{--bg:#f7f9fc;--card:#fff;--ink:#1c2a3a;--mute:#5d6b7c;--line:#e3e9f1;--blue:#2f6fed;--blue-d:#1d4fb8;--sun:#ffc83d;--soft:#eaf1ff;--r:16px}
 *{box-sizing:border-box}
@@ -17,39 +17,16 @@ button{font:inherit}
 </style>
 
 <style>
-.hero{background:linear-gradient(160deg,#eaf1ff 0%,#fff6dc 100%);border-bottom:1px solid var(--line);padding:36px 0 30px}
-.hero .wrap{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
-.avatar{width:128px;height:128px;flex:none;border-radius:50%;background:#fff;border:4px solid #fff;box-shadow:0 6px 20px rgba(47,111,237,.18)}
-.hero h1{margin:0;font-size:clamp(28px,6vw,40px);line-height:1.1}
-.hero .tag{margin:6px 0 0;color:var(--blue-d);font-weight:600}
-.hero p{margin:10px 0 0;color:var(--mute);max-width:520px}
-.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.btn{display:inline-block;padding:10px 18px;border-radius:999px;font-weight:600;font-size:15px;border:2px solid var(--blue);transition:transform .15s;cursor:pointer}
-.btn:hover{transform:translateY(-2px)}
-.btn.p{background:var(--blue);color:#fff}
-.btn.s{background:#fff;color:var(--blue-d)}
+.hero{background:linear-gradient(180deg,#0d3f9a 0%,#eaf1ff 100%);padding:18px 0 24px;border-bottom:1px solid var(--line)}
+.banner-img{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 10px 28px rgba(13,63,154,.35)}
+.intro{margin:18px auto 0;max-width:640px;text-align:center;color:var(--mute)}
 </style>
 </head>
 <body>
 <header class="hero">
   <div class="wrap">
-    <svg class="avatar" viewBox="0 0 120 120" role="img" aria-label="Kartun Sir Anam dengan topi dan cermin mata, ibu jari ke atas">
-      <circle cx="60" cy="60" r="60" fill="#dff0ff"/>
-      <path d="M26 120c2-22 18-30 34-30s32 8 34 30z" fill="#2f6fed"/>
-      <ellipse cx="60" cy="62" rx="26" ry="29" fill="#f6c9a0"/>
-      <path d="M32 50c0-20 12-30 28-30s28 10 28 30z" fill="#1d4fb8"/>
-      <rect x="28" y="46" width="64" height="7" rx="3.5" fill="#173f94"/>
-      <path d="M60 48h40c4 0 6 2 6 4s-3 3-8 3H60z" fill="#173f94"/>
-      <g fill="none" stroke="#1c2a3a" stroke-width="2.5"><circle cx="48" cy="64" r="8"/><circle cx="72" cy="64" r="8"/><path d="M56 64h8"/></g>
-      <circle cx="48" cy="64" r="2.5" fill="#1c2a3a"/><circle cx="72" cy="64" r="2.5" fill="#1c2a3a"/>
-      <path d="M50 78q10 8 20 0" fill="none" stroke="#1c2a3a" stroke-width="2.5" stroke-linecap="round"/>
-      <g transform="translate(86 86)"><rect x="0" y="8" width="12" height="16" rx="3" fill="#f6c9a0"/><path d="M2 9l3-10c3 0 5 3 4 6l-1 4z" fill="#f6c9a0"/></g>
-    </svg>
-    <div>
-      <h1>Sir Anam</h1>
-      <p class="tag">Pensyarah Matematik Matrikulasi</p>
-      <p>Selamat datang! Di sini ada nota, lembaran kerja, simulasi 3D, kuiz dan permainan untuk membantu anda faham Matematik dengan cara yang menyeronokkan.</p>
-    </div>
+    <img class="banner-img" src="banner.jpg" alt="Maths Matriculation by Sir Anam">
+    <p class="intro">Selamat datang! Di sini ada nota, lembaran kerja, simulasi 3D, kuiz dan permainan untuk membantu anda faham Matematik dengan cara yang menyeronokkan.</p>
   </div>
 </header>
 
@@ -157,11 +134,12 @@ var DATA={
   ],
   noteChapters:[
    {name:"Numerical Solutions",ic:"🔢",items:[
-    I("🖼️","A3 Infographic: Numerical Methods & Integration","Rumusan visual satu halaman.","BWAz1MpzMPvEcgDcVfGir8")
+    I("🎯","Newton-Raphson Workbook","Buku kerja kaedah Newton-Raphson (interaktif).","JVLWr7wV1X9zh7NMga3yZm")
    ]},
    {name:"Integration",ic:"∫",items:[
     I("📝","Integration Workbook","Buku kerja kamiran.","AfKYnEKhGSpkhmAuqBGKjw"),
-    I("📏","Area Workbook","Buku kerja luas.","3qjaQdN7XWaMS1LHr4UNuK")
+    I("📏","Area Workbook","Buku kerja luas.","3qjaQdN7XWaMS1LHr4UNuK"),
+    I("🧊","Volume Workbook","Buku kerja isi padu (interaktif).","U8YzaBLHH9WqKLCuwkLkNV")
    ]},
    {name:"Differential Equations",ic:"📉",items:[
     I("📗","Differential Equations Workbook","Buku kerja persamaan pembezaan.","JiGVDNKg87Y8FcTy6QPuyB")
